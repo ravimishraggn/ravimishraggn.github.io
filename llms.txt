@@ -1,0 +1,21 @@
+# Ravi Chandra Mishra — Principal AI Architect (BFSI)
+
+> Enterprise AI Architecture & Innovation for BFSI. 15+ years across banking, capital markets, FinTech and healthcare. Currently Principal AI Architect at a large US bank (India), owning enterprise AI architecture and innovation: North Star target architecture, AI governance, reusable platforms, and architecture advisory tied to ROI and enterprise transformation.
+
+## Signature thesis
+Governed Autonomy — how enterprises let AI agents act, safely, at scale. Autonomy with accountability.
+Pillars: Identity (every agent a first-class, revocable identity; authority narrows by delegation), Policy (deterministic controls outside the model; approvals by risk tier), Platform (reusable gateways, tools and knowledge), Proof (evals, audit trails, ROI accounting).
+
+## Expertise
+Agentic AI (MCP, A2A, LangGraph), agent identity and governance, Advanced RAG / GraphRAG, LLM gateways and cost governance, LLMOps and evaluation, EU AI Act and NIST AI RMF alignment, enterprise AI platforms in regulated financial services.
+
+## Track record (public, sanitised)
+- Five enterprise AI platforms in production in regulated financial services
+- $2.7M business value delivered; 30% LLM cost reduction; knowledge platform <2s P95 over 50K+ documents
+- Among the first enterprise MCP deployments in regulated financial services
+- Built and scaled a ~15-engineer team across EU, UK and USA
+- 2 innovation disclosures (healthcare imaging); university topper, B.Tech IT
+
+## Links
+- GitHub: https://github.com/ravimishraggn
+- LinkedIn: https://linkedin.com/in/ravi-chandra-mishra
