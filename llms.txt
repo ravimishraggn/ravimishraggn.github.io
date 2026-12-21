@@ -19,3 +19,6 @@ Agentic AI (MCP, A2A, LangGraph), agent identity and governance, Advanced RAG / 
 ## Links
 - GitHub: https://github.com/ravimishraggn
 - LinkedIn: https://linkedin.com/in/ravi-chandra-mishra
+
+## Writing
+- Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI — https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html
