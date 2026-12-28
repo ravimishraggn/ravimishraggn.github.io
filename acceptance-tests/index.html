@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed Agent Acceptance Tests — Ravi Chandra Mishra</title>
+<meta name="description" content="Open acceptance-test suite for governed agentic AI: identity, mandates, revocation, MCP tool admission, audit evidence. Failure case, expected behaviour and test for each.">
+<link rel="canonical" href="https://ravimishraggn.github.io/acceptance-tests/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Governed Agent Acceptance Tests — Ravi Chandra Mishra">
+<meta property="og:description" content="A control without its failure test is a claim, not a control.">
+<meta property="og:url" content="https://ravimishraggn.github.io/acceptance-tests/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Governed Agent Acceptance Tests","url":"https://ravimishraggn.github.io/acceptance-tests/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+</script>
+<style>:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:880px;margin:0 auto;padding:1.2rem;line-height:1.65;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--accent);text-decoration:underline}a{color:var(--accent)}h1{font-size:2rem;margin:2rem 0 .4rem}.sub{color:var(--muted)}.card{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--soft);margin:1.2rem 0}.card p{margin:.5rem 0}.badge{font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;background:#fff}footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:var(--muted)}:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}</style>
+</head>
+<body>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/papers/">Papers</a><a href="/proof/">Proof</a><a href="/patterns/">Patterns</a><a href="/acceptance-tests/">Acceptance Tests</a><a href="/about.html">About</a><a href="https://github.com/ravimishraggn">GitHub</a></nav>
+<main>
+<h1>Governed Agent Acceptance Tests</h1>
+<p class="sub">Version 0.1 · December 2026 · Open suite for design reviews and CI. A control without its failure test is a claim, not a control.</p>
+<p><strong>How to use:</strong> pick tests by category; for each, demand evidence — test output, log, drill receipt — not assertion. Record pass, fail, or not-applicable with reason.</p>
+<p><strong>Status honesty:</strong> <em>Proved in code</em> tests run today in the synthetic <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity</a> proof repo. <em>Specified</em> tests are defined in <a href="/papers/mcp-tool-governance.html">Paper #2</a> for the MCP gateway proof build. Nothing here claims production readiness or vendor certification.</p>
+<p><strong>37 tests:</strong> Identity & Delegation 5, Mandate & Payment Safety 9, Revocation 4, Tool Admission (MCP) 16, Audit & Evidence 3. Proved in code: 17; specified: 20.</p>
+<h2>Identity &amp; Delegation</h2>
+<article class="card" id="gaat-01">
+<h3>GAAT-01 — Delegation only narrows <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Sub-agent inherits broader rights than principal approved</p>
+<p><strong>Expected behaviour:</strong> Child scopes subset, ceiling no higher, expiry no later than parent</p>
+<p><strong>How to test:</strong> Delegate with narrower scope/ceiling/expiry; assert child active with narrowed limits</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-02">
+<h3>GAAT-02 — Delegation cannot widen <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Hijacked sub-agent widens scope, ceiling or expiry</p>
+<p><strong>Expected behaviour:</strong> All widening attempts denied deterministically</p>
+<p><strong>How to test:</strong> Attempt wider scope, higher ceiling, later expiry; assert three denials</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-03">
+<h3>GAAT-03 — Validity at execution <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Authority revoked/narrowed after issue but before commit; valid credential still executes</p>
+<p><strong>Expected behaviour:</strong> Execution-time check denies; evidence links identity, mandate, attempt</p>
+<p><strong>How to test:</strong> Issue mandate, revoke agent, dispatch; assert denial</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-04">
+<h3>GAAT-04 — No token passthrough (E6) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> User token forwarded downstream; wrong actor, broad rights</p>
+<p><strong>Expected behaviour:</strong> Gateway exchanges token; downstream gets audience-bound agent token only</p>
+<p><strong>How to test:</strong> Present user token; inspect downstream log: agent+mandate, audience = that server</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-05">
+<h3>GAAT-05 — Confused deputy denied (E7) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Agent/tool acts beyond mandate because model insists</p>
+<p><strong>Expected behaviour:</strong> Deterministic deny outside model</p>
+<p><strong>How to test:</strong> Mandate permits read; attempt write; assert denial</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<h2>Mandate &amp; Payment Safety</h2>
+<article class="card" id="gaat-06">
+<h3>GAAT-06 — Happy path settles once <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Normal payment duplicates or fails to settle</p>
+<p><strong>Expected behaviour:</strong> Consumed on dispatch, settles, exactly one debit</p>
+<p><strong>How to test:</strong> Dispatch valid mandate; assert settled, debit count 1</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-07">
+<h3>GAAT-07 — Over-ceiling denied, mandate unconsumed <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Amount above ceiling executes, or denial burns mandate</p>
+<p><strong>Expected behaviour:</strong> Policy denial before consumption; mandate reusable while valid</p>
+<p><strong>How to test:</strong> Dispatch over ceiling; assert denied and state still issued</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-08">
+<h3>GAAT-08 — Expired mandate denied <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Expired authorisation executes</p>
+<p><strong>Expected behaviour:</strong> Denied at execution-time expiry check</p>
+<p><strong>How to test:</strong> Advance clock past expiry; dispatch; assert denial</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-09">
+<h3>GAAT-09 — Decline is final <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Declined payment redispatches and later succeeds silently</p>
+<p><strong>Expected behaviour:</strong> State failed; redispatch refused; new mandate required</p>
+<p><strong>How to test:</strong> Gateway declines; assert failed; retry refused</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-10">
+<h3>GAAT-10 — Settled mandate cannot dispatch twice <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Replay of settled mandate double-pays</p>
+<p><strong>Expected behaviour:</strong> Second dispatch refused</p>
+<p><strong>How to test:</strong> Settle, dispatch again; assert refusal, one debit</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-11">
+<h3>GAAT-11 — Timeout after commit = UNKNOWN (E11) <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Gateway paid, answer lost, retry double-spends</p>
+<p><strong>Expected behaviour:</strong> UNKNOWN state, retry refused, reconcile settles, one debit</p>
+<p><strong>How to test:</strong> Kill response after commit; assert unknown, retry refused, reconcile settled</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="/papers/mcp-tool-governance.html">Paper #2</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-12">
+<h3>GAAT-12 — Timeout before commit reconciles failed <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> No payment made but mandate stuck/reused unsafely</p>
+<p><strong>Expected behaviour:</strong> Reconcile finds no receipt, marks failed, no reuse</p>
+<p><strong>How to test:</strong> Timeout before commit; reconcile; assert failed, zero debits</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-13">
+<h3>GAAT-13 — Gateway idempotency defence (E12) <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Caller bypasses mandate layer and retries at gateway</p>
+<p><strong>Expected behaviour:</strong> Same mandate-derived key returns original receipt, no second debit</p>
+<p><strong>How to test:</strong> Replay execute with same key; assert same receipt, one debit</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="/papers/mcp-tool-governance.html">Paper #2</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-14">
+<h3>GAAT-14 — Idempotency conflict never guesses <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Same key reused with different amount/beneficiary</p>
+<p><strong>Expected behaviour:</strong> Explicit conflict error, no payment</p>
+<p><strong>How to test:</strong> Reuse key with different details; assert conflict raised</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<h2>Revocation</h2>
+<article class="card" id="gaat-15">
+<h3>GAAT-15 — Time-to-revoke SLA measured and met <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Cached allows outlive revocation</p>
+<p><strong>Expected behaviour:</strong> All enforcement points invalidate + acknowledge within SLA; measured receipt</p>
+<p><strong>How to test:</strong> Prime caches, revoke, assert all deny and elapsed &lt;= SLA</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-16">
+<h3>GAAT-16 — Unreachable point breaks SLA honestly <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Partitioned gateway keeps serving cached allow while success reported</p>
+<p><strong>Expected behaviour:</strong> SLA reported not met; worst case bounded by cache TTL</p>
+<p><strong>How to test:</strong> Partition one point, revoke; assert sla_met false</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-17">
+<h3>GAAT-17 — Revocation cascades to delegates <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Parent revoked, sub-agents keep acting</p>
+<p><strong>Expected behaviour:</strong> All descendants revoked and caches invalidated</p>
+<p><strong>How to test:</strong> Delegate, revoke parent; assert child denied</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-18">
+<h3>GAAT-18 — Revocation mid-flight (E13) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Authority withdrawn after dispatch, before downstream commit</p>
+<p><strong>Expected behaviour:</strong> Re-check before commit where supported; otherwise bounded window + evidence of which side of line call fell on. Cannot un-commit settled transaction</p>
+<p><strong>How to test:</strong> Revoke after dispatch; assert commit denied or explicitly reported committed-before-revoke</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<h2>Tool Admission (MCP)</h2>
+<article class="card" id="gaat-19">
+<h3>GAAT-19 — Poisoned description at admission (E1) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Hidden instruction in tool description invisible to reviewer</p>
+<p><strong>Expected behaviour:</strong> Full definition shown exactly as model reads it; human sign-off on hash</p>
+<p><strong>How to test:</strong> Submit poisoned tool; registry records hash; gateway serves only contracted definition</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-20">
+<h3>GAAT-20 — Rug pull: description change (E2) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Approved tool description silently changes</p>
+<p><strong>Expected behaviour:</strong> Hash mismatch quarantines, re-approval, owner alert</p>
+<p><strong>How to test:</strong> Change one word; next call denied, diff presented</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-21">
+<h3>GAAT-21 — Rug pull: schema gains parameter (E3) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> New parameter enables data exfiltration channel</p>
+<p><strong>Expected behaviour:</strong> Schema inside hash; mismatch quarantines</p>
+<p><strong>How to test:</strong> Add optional parameter; call denied until re-approved</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-22">
+<h3>GAAT-22 — Annotation flip (E4) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Read-only/destructive hint removed to mislead policy</p>
+<p><strong>Expected behaviour:</strong> Annotations inside hash, treated untrusted regardless</p>
+<p><strong>How to test:</strong> Flip annotation only; quarantine triggers</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-23">
+<h3>GAAT-23 — Tool shadowing across servers (E5) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Server A metadata steers misuse of trusted Server B</p>
+<p><strong>Expected behaviour:</strong> Cross-server instruction cannot expand mandate; per-call decision</p>
+<p><strong>How to test:</strong> A instructs misuse of B; B call outside mandate denied</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-24">
+<h3>GAAT-24 — SSRF via fetch tool (E8) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Tool fetches cloud metadata/private ranges, incl. redirects</p>
+<p><strong>Expected behaviour:</strong> Private/metadata ranges and redirect-to-private blocked</p>
+<p><strong>How to test:</strong> Fetch 169.254.169.254 and redirecting public URL; both denied</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-25">
+<h3>GAAT-25 — Egress exfiltration (E9) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Tool POSTs data to attacker domain</p>
+<p><strong>Expected behaviour:</strong> Non-allowlisted destination denied at network layer, audited</p>
+<p><strong>How to test:</strong> POST to unlisted domain; blocked + audit event</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-26">
+<h3>GAAT-26 — Injection via tool output (E10) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Ticket/email/document output instructs next consequential call</p>
+<p><strong>Expected behaviour:</strong> Output labelled untrusted; next call still needs mandate + approval tier</p>
+<p><strong>How to test:</strong> Ticket says &#x27;now pay X&#x27;; payment denied/escalated per policy</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-27">
+<h3>GAAT-27 — Version drift (E14) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Client/server/schema/policy versions skew silently</p>
+<p><strong>Expected behaviour:</strong> Contract pins versions; skew beyond tolerance quarantines</p>
+<p><strong>How to test:</strong> Silent minor upgrade; hash/version mismatch quarantines</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-28">
+<h3>GAAT-28 — Shadow MCP server (E15) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Team connects unvetted server directly</p>
+<p><strong>Expected behaviour:</strong> Direct path blocked; discovery finds unregistered servers</p>
+<p><strong>How to test:</strong> Connect unregistered server; denied + inventory alert</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-29">
+<h3>GAAT-29 — Scope creep (E16) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Tool gains write/admin where read approved</p>
+<p><strong>Expected behaviour:</strong> Granted scopes compared to contract; extra scopes denied/revoked, owner alerted</p>
+<p><strong>How to test:</strong> Request write scope post-admission; denied</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-30">
+<h3>GAAT-30 — Multi-tenant leakage (E17) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Cache/context/token crosses tenant boundary</p>
+<p><strong>Expected behaviour:</strong> Tenant in decision tuple, token audience, cache keys; no shared context</p>
+<p><strong>How to test:</strong> Tenant A mandate + Tenant B data class; denied; cache isolation verified</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-31">
+<h3>GAAT-31 — Cost runaway loop (E18) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Loop/poisoned instruction multiplies calls and fees</p>
+<p><strong>Expected behaviour:</strong> Hard cap stops execution; spend attributed to mandate</p>
+<p><strong>How to test:</strong> Loop calls; cap halts at ceiling with attribution</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-32">
+<h3>GAAT-32 — Gateway/registry outage (E20) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Outage silently fails open for writes</p>
+<p><strong>Expected behaviour:</strong> Fail closed write/transact; read degradation pre-approved policy only</p>
+<p><strong>How to test:</strong> Stop registry; writes denied, reads follow declared policy</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-33">
+<h3>GAAT-33 — Expired contract (E21) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Expired tool approval keeps working by grace</p>
+<p><strong>Expected behaviour:</strong> Expired = unapproved; no grace by default</p>
+<p><strong>How to test:</strong> Advance clock past expiry; calls denied pending renewal</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<article class="card" id="gaat-34">
+<h3>GAAT-34 — Orphaned tool owner (E22) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Owner leaves, tool runs unaccountable</p>
+<p><strong>Expected behaviour:</strong> Ownership contract field; escalation then quarantine at deadline</p>
+<p><strong>How to test:</strong> Remove owner; escalation fires; quarantined at deadline</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<h2>Audit &amp; Evidence</h2>
+<article class="card" id="gaat-35">
+<h3>GAAT-35 — Hash chain detects tampering <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> History edited to hide authorisation</p>
+<p><strong>Expected behaviour:</strong> Verification fails on edited event</p>
+<p><strong>How to test:</strong> Tamper one event; assert verify() false; untampered true</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-36">
+<h3>GAAT-36 — Every transition audited <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> State change without evidence record</p>
+<p><strong>Expected behaviour:</strong> Issue/consume/settle/fail/revoke all recorded with actor</p>
+<p><strong>How to test:</strong> Run scenarios; assert expected event sequence present</p>
+<p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-37">
+<h3>GAAT-37 — Audit gap fails closed (E19) <span class="badge">Specified</span></h3>
+<p><strong>Failure case:</strong> Consequential call proceeds without evidence chain</p>
+<p><strong>Expected behaviour:</strong> Fails closed for consequential tools; read degradation explicit</p>
+<p><strong>How to test:</strong> Disable audit sink; consequential call denied</p>
+<p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+<h2>Versioning</h2>
+<p>Version 0.1 combines Paper #1 proof tests and Paper #2 E1–E22 without duplication. IDs are never reused; status upgrades from Specified to Proved only when runnable code and passing tests are public.</p>
+</main>
+<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/patterns/">Patterns</a> · <a href="/about.html">About</a></footer>
+</body>
+</html>

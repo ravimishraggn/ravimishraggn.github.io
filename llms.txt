@@ -15,6 +15,7 @@ Agentic AI (MCP, A2A, LangGraph), agent identity and tool governance, Advanced R
 - Papers index: https://ravimishraggn.github.io/papers/
 - Proof index: https://ravimishraggn.github.io/proof/
 - Architecture Patterns Library: https://ravimishraggn.github.io/patterns/
+- Governed Agent Acceptance Tests (GAAT v0.1, 28 December 2026): https://ravimishraggn.github.io/acceptance-tests/ — 37 acceptance tests (GAAT-01 to GAAT-37) across identity/delegation, mandate/payment safety, revocation, MCP tool admission, audit/evidence; 17 proved in public code, 20 specified. Canonical markdown: https://ravimishraggn.github.io/acceptance-tests/governed-agent-acceptance-tests.md
 
 ## Papers
 - Paper #2 (28 December 2026): MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner; 14-threat model; 22 acceptance tests.
