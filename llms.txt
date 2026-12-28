@@ -22,3 +22,4 @@ Agentic AI (MCP, A2A, LangGraph), agent identity and governance, Advanced RAG / 
 
 ## Writing
 - Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI — https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html
+- MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, scopes, egress and cost; 22 acceptance tests.
