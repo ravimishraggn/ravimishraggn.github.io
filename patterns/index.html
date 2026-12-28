@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Patterns Library — Governed Autonomy | Ravi Chandra Mishra</title>
+<meta name="description" content="Reusable enterprise AI architecture patterns: consume-on-dispatch, validity-at-execution, attenuating delegation, time-to-revoke SLA, Tool Admission Contract, deterministic-first oversight.">
+<link rel="canonical" href="https://ravimishraggn.github.io/patterns/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Architecture Patterns Library — Ravi Chandra Mishra">
+<meta property="og:description" content="Patterns for governed agentic AI: problem, pattern, failure case and acceptance test for each.">
+<meta property="og:url" content="https://ravimishraggn.github.io/patterns/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Architecture Patterns Library","url":"https://ravimishraggn.github.io/patterns/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+</script>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:880px;margin:0 auto;padding:1.2rem;line-height:1.65;color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}nav a{color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus{color:var(--accent);text-decoration:underline}a{color:var(--accent)}h1{font-size:2rem;margin:2rem 0 .4rem}
+.sub{color:var(--muted)}.card{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--soft);margin:1.2rem 0}
+.card p{margin:.5rem 0}footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:var(--muted)}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/papers/">Papers</a><a href="/proof/">Proof</a><a href="/patterns/">Patterns</a><a href="/about.html">About</a><a href="https://github.com/ravimishraggn">GitHub</a><a href="https://linkedin.com/in/ravi-chandra-mishra">LinkedIn</a></nav>
+<main>
+<h1>Architecture Patterns Library</h1>
+<p class="sub">Reusable patterns distilled from the papers, written for design reviews. Each pattern names the failure case that would break it and the acceptance test that proves the design survives it.</p>
+
+<article class="card" id="consume-on-dispatch">
+<h2>Consume-on-Dispatch, Reconcile-on-Settlement</h2>
+<p><strong>Problem:</strong> a payment gateway times out after taking the money; the caller cannot tell success from failure.</p>
+<p><strong>Pattern:</strong> consume the signed mandate before the external call; on timeout move to an explicit UNKNOWN state, never back to retry; reconcile by asking the gateway using an idempotency key derived from the mandate ID. A retry needs a new mandate.</p>
+<p><strong>Failure case:</strong> timeout-after-commit followed by retry double-spends; a fresh idempotency key per retry defeats gateway dedupe.</p>
+<p><strong>Test:</strong> simulate timeout-after-commit; assert UNKNOWN, retry refused, reconciliation settles, debit count stays one. <a href="/proof/">Proof</a> · <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a></p>
+</article>
+
+<article class="card" id="validity-at-execution">
+<h2>Validity-at-Execution</h2>
+<p><strong>Problem:</strong> identity proves who is acting and a mandate proves what was authorised — neither proves authority remained valid when the downstream tool commits.</p>
+<p><strong>Pattern:</strong> re-check identity, scope, ceiling, expiry and revocation at execution time, at the enforcement point closest to the consequential action.</p>
+<p><strong>Failure case:</strong> mandate revoked or narrowed after delegation but before tool commit; a technically valid credential still executes.</p>
+<p><strong>Test:</strong> revoke after issue, then dispatch; assert denial with evidence linking identity, mandate and execution attempt. <a href="/proof/">Proof</a></p>
+</article>
+
+<article class="card" id="attenuating-delegation">
+<h2>Attenuating Delegation</h2>
+<p><strong>Problem:</strong> sub-agents and delegated user tokens quietly widen authority beyond what the principal approved.</p>
+<p><strong>Pattern:</strong> delegation only narrows — child scopes are a subset, value ceiling no higher, expiry no later than the parent. Exchange user tokens for short-lived task credentials; never pass a user token through.</p>
+<p><strong>Failure case:</strong> a hijacked sub-agent run inherits broad user rights; audit cannot separate agent action from user action.</p>
+<p><strong>Test:</strong> attempt delegation with wider scope, higher ceiling and later expiry; assert all three are denied. <a href="/proof/">Proof</a> · <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a></p>
+</article>
+
+<article class="card" id="time-to-revoke">
+<h2>Tested Time-to-Revoke SLA</h2>
+<p><strong>Problem:</strong> revoking an agent in a registry does not stop cached authorisations at gateways and tool servers.</p>
+<p><strong>Pattern:</strong> revocation cascades to delegates, invalidates caches at every enforcement point, collects acknowledgements, and measures elapsed time against an explicit SLA. The SLA is met only if revocation is fast and complete.</p>
+<p><strong>Failure case:</strong> one unreachable enforcement point keeps serving cached allows; reporting success would be an incident with good latency.</p>
+<p><strong>Test:</strong> prime caches, revoke, assert all points deny within SLA; repeat with a partitioned point and assert SLA honestly reported not met, bounded by cache TTL. <a href="/proof/">Proof</a></p>
+</article>
+
+<article class="card" id="tool-admission-contract">
+<h2>Tool Admission Contract</h2>
+<p><strong>Problem:</strong> an MCP tool approved by name can change its description, schema or behaviour afterwards — the rug pull — while agents obey the new instructions.</p>
+<p><strong>Pattern:</strong> approval attaches to a signed, expiring contract binding exact tool-definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner. Any definition change auto-expires approval; a gateway decides per call on identity, mandate, tool hash, argument class and tenant.</p>
+<p><strong>Failure case:</strong> description poisoning, schema drift, shadow servers and egress exfiltration through an approved-looking tool.</p>
+<p><strong>Test:</strong> change one word in an approved tool description; assert the next call is denied pending re-admission. <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
+</article>
+
+<article class="card" id="deterministic-first-oversight">
+<h2>Deterministic-First Oversight</h2>
+<p><strong>Problem:</strong> using one model to watch another gives probabilistic monitoring with no independent ground truth; injected rogue trajectories can pass unflagged.</p>
+<p><strong>Pattern:</strong> cascade controls at the tool boundary — deterministic rules first (allowlist, scope, limits, secret patterns), environment checks next, decision model only for genuinely semantic questions, human escalation last. Log the verdict tier for every call.</p>
+<p><strong>Failure case:</strong> LLM-as-judge guardrail misses policy violations, or flags so much that escalation paths never fire.</p>
+<p><strong>Test:</strong> seed synthetic policy-violating trajectories into monitoring; measure detection and escalation rate, and the fraction of calls settled without a model. <a href="/papers/">Papers</a></p>
+</article>
+
+<p>Patterns are added as papers and proof builds publish. Each links back to its source paper and, where available, runnable proof.</p>
+</main>
+<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/about.html">About</a></footer>
+</body>
+</html>

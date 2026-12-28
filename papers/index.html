@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papers — Ravi Chandra Mishra | Governed Autonomy</title>
+<meta name="description" content="Research papers on agent identity and MCP tool governance for BFSI and regulated enterprise, each with edge cases, acceptance tests and runnable proof.">
+<link rel="canonical" href="https://ravimishraggn.github.io/papers/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Papers — Ravi Chandra Mishra">
+<meta property="og:description" content="Agent identity and MCP tool governance papers with acceptance tests and proof.">
+<meta property="og:url" content="https://ravimishraggn.github.io/papers/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Papers by Ravi Chandra Mishra","url":"https://ravimishraggn.github.io/papers/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+</script>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:880px;margin:0 auto;padding:1.2rem;line-height:1.65;color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}nav a{color:var(--ink);text-decoration:none}
+nav a:hover,nav a:focus{color:var(--accent);text-decoration:underline}a{color:var(--accent)}h1{font-size:2rem;margin:2rem 0 .4rem}
+.sub{color:var(--muted)}.card{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--soft);margin:1.2rem 0}
+.meta{color:var(--muted);font-size:.95rem}footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:var(--muted)}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/papers/">Papers</a><a href="/proof/">Proof</a><a href="/patterns/">Patterns</a><a href="/about.html">About</a><a href="https://github.com/ravimishraggn">GitHub</a><a href="https://linkedin.com/in/ravi-chandra-mishra">LinkedIn</a></nav>
+<main>
+<h1>Papers</h1>
+<p class="sub">Enterprise-standard papers on real, unsolved architecture problems. Each states its scope boundary up front, names its edge cases, and pairs every major claim with an acceptance test — so reviewers extend the model instead of filling in basics.</p>
+
+<article class="card">
+<p class="meta">Paper #2 · 28 December 2026 · MCP · Tool governance · Regulated enterprise</p>
+<h2><a href="/papers/mcp-tool-governance.html">MCP in the Regulated Enterprise: Tool Governance at Scale</a></h2>
+<p><strong>Why approving a tool name is not approving a tool.</strong> MCP standardises how agents discover and invoke tools; it does not standardise whether an enterprise should trust them. Authorization is optional, descriptions are instructions the model reads, definitions can change after approval, and a local server is an ordinary OS process, not a sandbox.</p>
+<p><strong>Contribution:</strong> the <strong>Tool Admission Contract</strong> — a signed, expiring record binding exact tool-definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner. Approval attaches to the contract, not the name; any definition change auto-expires approval. A gateway decides per call on agent identity, mandate, tool hash, argument class and tenant.</p>
+<p><strong>Edge cases:</strong> 14-threat model — tool poisoning, rug pull, shadowing, token passthrough, SSRF/egress, output injection, timeout duplicates, revocation mid-flight, shadow servers, tenant leakage, cost runaway, gateway outage.</p>
+<p><strong>Acceptance tests:</strong> 22 (E1–E22). <strong>Proof:</strong> paired gateway proof build specified; see <a href="/proof/">Proof</a>.</p>
+<p><strong>In plain words:</strong> approving a contractor's name is not approving every tool they later bring into your building. Check the exact toolbox, every time it changes.</p>
+</article>
+
+<article class="card">
+<p class="meta">Paper #1 · 21 December 2026 · Agent identity · IAM · BFSI</p>
+<h2><a href="/papers/agent-identity-is-the-new-iam.html">Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI</a></h2>
+<p>Agents that act need their own identity, not borrowed human credentials. This paper proposes a BFSI signed bounded mandate model: every agent distinct and revocable, authority that only narrows by delegation, maker-checker separation, a tested time-to-revoke SLA, and consent budgets.</p>
+<p><strong>Edge cases:</strong> timeout after payment commit, retry double-spend, authority revoked after delegation but before execution, delegated user tokens, cached authorisations outliving revocation.</p>
+<p><strong>Acceptance tests:</strong> 17 passing in the paired proof repository. <strong>Proof:</strong> <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity on GitHub</a> · <a href="/proof/">Proof index</a>.</p>
+<p><strong>In plain words:</strong> an AI agent needs its own ID card, limited permission, expiry and kill switch — like a bank employee, not a borrowed login.</p>
+</article>
+
+<p>New papers are published weekly. Each pairs with runnable proof on synthetic data; company work remains confidential and is never described.</p>
+</main>
+<footer><a href="/">Home</a> · <a href="/proof/">Proof</a> · <a href="/patterns/">Patterns</a> · <a href="/about.html">About</a></footer>
+</body>
+</html>

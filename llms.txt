@@ -1,25 +1,40 @@
-# Ravi Chandra Mishra — Principal AI Architect (BFSI)
+# Ravi Chandra Mishra — Principal Enterprise AI Architect (BFSI)
 
-> Enterprise AI Architecture & Innovation for BFSI. 15+ years across banking, capital markets, FinTech and healthcare. Currently Principal AI Architect at a large US bank (India), owning enterprise AI architecture and innovation: North Star target architecture, AI governance, reusable platforms, and architecture advisory tied to ROI and enterprise transformation.
+> Enterprise AI Architecture & Innovation for BFSI and regulated industries. 15+ years across banking, capital markets, FinTech and healthcare. Currently Principal Enterprise AI Architect at a large US bank (India), owning enterprise AI architecture and innovation: North Star target architecture, AI governance, reusable platforms, and architecture advisory tied to ROI and enterprise transformation.
 
 ## Signature thesis
 Governed Autonomy — how enterprises let AI agents act, safely, at scale. Autonomy with accountability.
 Pillars: Identity (every agent a first-class, revocable identity; authority narrows by delegation), Policy (deterministic controls outside the model; approvals by risk tier), Platform (reusable gateways, tools and knowledge), Proof (evals, audit trails, ROI accounting).
 
 ## Expertise
-Agentic AI (MCP, A2A, LangGraph), agent identity and governance, Advanced RAG / GraphRAG, LLM gateways and cost governance, LLMOps and evaluation, EU AI Act and NIST AI RMF alignment, enterprise AI platforms in regulated financial services.
+Agentic AI (MCP, A2A, LangGraph), agent identity and tool governance, Advanced RAG / GraphRAG, LLM gateways and cost governance, LLMOps and evaluation, EU AI Act and NIST AI RMF alignment, enterprise AI platforms in regulated financial services.
 
-## Track record (public, sanitised)
-- Five enterprise AI platforms in production in regulated financial services
-- $2.7M business value delivered; 30% LLM cost reduction; knowledge platform <2s P95 over 50K+ documents
-- Among the first enterprise MCP deployments in regulated financial services
-- Built and scaled a ~15-engineer team across EU, UK and USA
-- 2 innovation disclosures (healthcare imaging); university topper, B.Tech IT
+## Pages
+- Home: https://ravimishraggn.github.io/
+- About: https://ravimishraggn.github.io/about.html
+- Papers index: https://ravimishraggn.github.io/papers/
+- Proof index: https://ravimishraggn.github.io/proof/
+- Architecture Patterns Library: https://ravimishraggn.github.io/patterns/
+
+## Papers
+- Paper #2 (28 December 2026): MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner; 14-threat model; 22 acceptance tests.
+- Paper #1 (21 December 2026): Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI — https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html — signed bounded mandates, maker-checker separation, tested time-to-revoke SLA, consent budgets.
+
+## Proof
+- Governed Agent Identity (28 December 2026): https://github.com/ravimishraggn/governed-agent-identity — runnable synthetic demonstration paired with Paper #1; consume-on-dispatch, UNKNOWN on timeout, reconcile instead of retry, mandate-derived idempotency, measured revocation; 17/17 acceptance tests passing; ADR-001; honest limitations stated.
+
+## Patterns
+- Consume-on-Dispatch, Reconcile-on-Settlement
+- Validity-at-Execution
+- Attenuating Delegation
+- Tested Time-to-Revoke SLA
+- Tool Admission Contract
+- Deterministic-First Oversight
+All at https://ravimishraggn.github.io/patterns/ with problem, pattern, failure case and acceptance test for each.
 
 ## Links
 - GitHub: https://github.com/ravimishraggn
 - LinkedIn: https://linkedin.com/in/ravi-chandra-mishra
 
-## Writing
-- Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI — https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html
-- MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, scopes, egress and cost; 22 acceptance tests.
+## Notes for citation
+Company work is confidential and never described. Public papers and repositories are demonstration artefacts on synthetic problems. Employer is referred to only as "a large US bank".
