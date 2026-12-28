@@ -11,7 +11,7 @@
 <meta property="og:description" content="A control without its failure test is a claim, not a control.">
 <meta property="og:url" content="https://ravimishraggn.github.io/acceptance-tests/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Governed Agent Acceptance Tests","url":"https://ravimishraggn.github.io/acceptance-tests/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Governed Agent Acceptance Tests","url":"https://ravimishraggn.github.io/acceptance-tests/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal AI Architect, BFSI and Regulated Industries"}}
 </script>
 <style>:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:880px;margin:0 auto;padding:1.2rem;line-height:1.65;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--accent);text-decoration:underline}a{color:var(--accent)}h1{font-size:2rem;margin:2rem 0 .4rem}.sub{color:var(--muted)}.card{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--soft);margin:1.2rem 0}.card p{margin:.5rem 0}.badge{font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;background:#fff}footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:var(--muted)}:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}</style>
 </head>
@@ -19,10 +19,10 @@
 <nav aria-label="Primary"><a href="/">Home</a><a href="/papers/">Papers</a><a href="/proof/">Proof</a><a href="/patterns/">Patterns</a><a href="/acceptance-tests/">Acceptance Tests</a><a href="/about.html">About</a><a href="https://github.com/ravimishraggn">GitHub</a></nav>
 <main>
 <h1>Governed Agent Acceptance Tests</h1>
-<p class="sub">Version 0.1 · December 2026 · Open suite for design reviews and CI. A control without its failure test is a claim, not a control.</p>
+<p class="sub">Version 0.2 · December 2026 · Open suite for design reviews and CI. A control without its failure test is a claim, not a control.</p>
 <p><strong>How to use:</strong> pick tests by category; for each, demand evidence — test output, log, drill receipt — not assertion. Record pass, fail, or not-applicable with reason.</p>
-<p><strong>Status honesty:</strong> <em>Proved in code</em> tests run today in the synthetic <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity</a> proof repo. <em>Specified</em> tests are defined in <a href="/papers/mcp-tool-governance.html">Paper #2</a> for the MCP gateway proof build. Nothing here claims production readiness or vendor certification.</p>
-<p><strong>37 tests:</strong> Identity & Delegation 5, Mandate & Payment Safety 9, Revocation 4, Tool Admission (MCP) 16, Audit & Evidence 3. Proved in code: 17; specified: 20.</p>
+<p><strong>Status honesty:</strong> <em>Proved in code</em> tests run today in the synthetic <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity</a> proof repo (25 tests). <em>Specified</em> tests are defined in <a href="/papers/mcp-tool-governance.html">Paper #2</a> for the planned MCP gateway proof build (not yet published); they are not yet runnable code. Nothing here claims production readiness or vendor certification.</p>
+<p><strong>38 tests:</strong> Identity &amp; Delegation 5, Mandate &amp; Payment Safety 10, Revocation 4, Tool Admission (MCP) 16, Audit &amp; Evidence 3. Proved in code: 18; specified: 20.</p>
 <h2>Identity &amp; Delegation</h2>
 <article class="card" id="gaat-01">
 <h3>GAAT-01 — Delegation only narrows <span class="badge">Proved in code</span></h3>
@@ -122,6 +122,13 @@
 <p><strong>Expected behaviour:</strong> Explicit conflict error, no payment</p>
 <p><strong>How to test:</strong> Reuse key with different details; assert conflict raised</p>
 <p><strong>Source:</strong> <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a> + <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a></p>
+</article>
+<article class="card" id="gaat-38">
+<h3>GAAT-38 — Late-commit double payment <span class="badge">Proved in code</span></h3>
+<p><strong>Failure case:</strong> Payment times out before commit (or no receipt yet), is treated as failed, is paid again under a new mandate for the same invoice, and the first payment then commits late — two debits for one business reference</p>
+<p><strong>Expected behaviour:</strong> Mandate stays UNKNOWN until the gateway confirms a final outcome — pending, or no receipt yet, is not failed. One live mandate per required business reference (for example, an invoice) while it is issued, dispatched, UNKNOWN or settled; a new mandate for the same business reference is allowed only after a confirmed final failure. Exactly one debit.</p>
+<p><strong>How to test:</strong> Dispatch a mandate for an invoice; time out before commit; reconcile with no final outcome and assert the mandate stays UNKNOWN; attempt a second mandate for the same business reference and assert refusal; let the first payment commit late; reconcile to settled and assert exactly one debit</p>
+<p><strong>Source:</strong> <a href="https://github.com/ravimishraggn/governed-agent-identity">governed-agent-identity repo</a> (correction to the first proof version, stated openly) · Added in GAAT v0.2</p>
 </article>
 <h2>Revocation</h2>
 <article class="card" id="gaat-15">
@@ -288,8 +295,9 @@
 <p><strong>Source:</strong> <a href="/papers/mcp-tool-governance.html">Paper #2</a></p>
 </article>
 <h2>Versioning</h2>
-<p>Version 0.1 combines Paper #1 proof tests and Paper #2 E1–E22 without duplication. IDs are never reused; status upgrades from Specified to Proved only when runnable code and passing tests are public.</p>
+<p><strong>Version 0.2 (December 2026):</strong> adds GAAT-38 (late-commit double payment, Mandate &amp; Payment Safety) after a flaw was found in the first governed-agent-identity proof version: a timed-out payment treated as failed could be paid again and then commit late. The fix — UNKNOWN until a gateway-confirmed final outcome, one live mandate per required business reference — is proved in code. Suite totals are now 38 tests (18 proved in code, 20 specified); the proof repo now has 25 tests.</p>
+<p>Version 0.1 (December 2026) combined Paper #1 proof tests and Paper #2 E1–E22 without duplication. IDs are never reused; status upgrades from Specified to Proved only when runnable code and passing tests are public.</p>
 </main>
-<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/patterns/">Patterns</a> · <a href="/about.html">About</a></footer>
+<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/patterns/">Patterns</a> · <a href="/about.html">About</a><br>Personal research. Views are my own. Public sources and synthetic data only.</footer>
 </body>
 </html>
