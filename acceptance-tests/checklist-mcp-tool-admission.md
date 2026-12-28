@@ -1,6 +1,6 @@
 # MCP Tool Admission — Design-Review Checklist (one page)
 
-**Use:** one checklist per MCP tool/server admission. Every unchecked box is a named risk, not paperwork. Source: Paper #2, *MCP in the Regulated Enterprise: Tool Governance at Scale*. Test IDs refer to Governed Agent Acceptance Tests v0.1.
+**Use:** one checklist per MCP tool/server admission. Every unchecked box is a named risk, not paperwork. Source: Paper #2, *MCP in the Regulated Enterprise: Tool Governance at Scale*. Test IDs refer to Governed Agent Acceptance Tests v0.2.
 
 ## Identity & ownership
 - [ ] Tool owner named (accountable human/function), renewal date set (GAAT-34)

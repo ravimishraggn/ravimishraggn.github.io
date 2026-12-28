@@ -1,14 +1,14 @@
 # Governed Agent Acceptance Tests
 
-**Version 0.1 · December 2026 · Ravi Chandra Mishra**
+**Version 0.2 · December 2026 · Ravi Chandra Mishra**
 
 An open acceptance-test suite for governed agentic AI in regulated enterprises. A control without its failure test is a claim, not a control. Each test names the failure case, required behaviour, and how to test it in a design review or CI pipeline.
 
-**Status honesty:** *Proved in code* = runnable today in the synthetic [governed-agent-identity](https://github.com/ravimishraggn/governed-agent-identity) proof repo (17 tests). *Specified* = defined in Paper #2 for the MCP gateway proof build; not yet runnable code. Nothing here claims production readiness or vendor certification.
+**Status honesty:** *Proved in code* = runnable today in the synthetic [governed-agent-identity](https://github.com/ravimishraggn/governed-agent-identity) proof repo (25 tests). *Specified* = defined in Paper #2 for the planned MCP gateway proof build (not yet published); not yet runnable code. Nothing here claims production readiness or vendor certification.
 
 **How to use:** pick tests by category for your design review; for each, demand evidence (test output, log, drill receipt), not assertion. Record pass / fail / not-applicable with reason. A consequential agent action that cannot pass its category tests is not ready for production authority.
 
-**Suite summary:** 37 tests — Identity & Delegation: 5, Mandate & Payment Safety: 9, Revocation: 4, Tool Admission (MCP): 16, Audit & Evidence: 3. Proved in code: 17; specified: 20.
+**Suite summary:** 38 tests — Identity & Delegation: 5, Mandate & Payment Safety: 10, Revocation: 4, Tool Admission (MCP): 16, Audit & Evidence: 3. Proved in code: 18; specified: 20.
 
 Sources: Paper #1 *Agent Identity Is the New IAM* (https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html) · Paper #2 *MCP in the Regulated Enterprise: Tool Governance at Scale* (https://ravimishraggn.github.io/papers/mcp-tool-governance.html) · Proof: https://github.com/ravimishraggn/governed-agent-identity
 
@@ -35,6 +35,8 @@ Sources: Paper #1 *Agent Identity Is the New IAM* (https://ravimishraggn.github.
 | GAAT-12 | **Timeout before commit reconciles failed** | No payment made but mandate stuck/reused unsafely | Reconcile finds no receipt, marks failed, no reuse | Timeout before commit; reconcile; assert failed, zero debits | Paper #1 + governed-agent-identity repo | Proved in code |
 | GAAT-13 | **Gateway idempotency defence (E12)** | Caller bypasses mandate layer and retries at gateway | Same mandate-derived key returns original receipt, no second debit | Replay execute with same key; assert same receipt, one debit | Paper #1 + Paper #2 + governed-agent-identity repo | Proved in code |
 | GAAT-14 | **Idempotency conflict never guesses** | Same key reused with different amount/beneficiary | Explicit conflict error, no payment | Reuse key with different details; assert conflict raised | Paper #1 + governed-agent-identity repo | Proved in code |
+
+| GAAT-38 | **Late-commit double payment** | Payment times out before commit (or no receipt yet), is treated as failed, is paid again under a new mandate for the same invoice, and the first payment then commits late — two debits for one business reference | Mandate stays UNKNOWN until the gateway confirms a final outcome — pending, or no receipt yet, is not failed. One live mandate per required business reference (for example, an invoice) while it is issued, dispatched, UNKNOWN or settled; a new mandate for the same business reference is allowed only after a confirmed final failure. Exactly one debit. | Dispatch a mandate for an invoice; time out before commit; reconcile with no final outcome and assert UNKNOWN; attempt a second mandate for the same business reference and assert refusal; let the first payment commit late; reconcile to settled and assert exactly one debit | governed-agent-identity repo (correction to the first proof version, stated openly); added in GAAT v0.2 | Proved in code |
 
 ## Revocation
 
@@ -75,7 +77,11 @@ Sources: Paper #1 *Agent Identity Is the New IAM* (https://ravimishraggn.github.
 | GAAT-37 | **Audit gap fails closed (E19)** | Consequential call proceeds without evidence chain | Fails closed for consequential tools; read degradation explicit | Disable audit sink; consequential call denied | Paper #2 | Specified |
 
 ## Versioning
-Version 0.1 (December 2026): initial suite combining Paper #1 proof tests and Paper #2 E1–E22 without duplication. New papers add tests; IDs are never reused; status upgrades from Specified to Proved only when runnable code and passing tests are public.
+Version 0.2 (December 2026): adds GAAT-38 (late-commit double payment, Mandate & Payment Safety) after a flaw was found in the first governed-agent-identity proof version: a timed-out payment treated as failed could be paid again and then commit late. The fix — UNKNOWN until a gateway-confirmed final outcome, one live mandate per required business reference — is proved in code. Suite totals are now 38 tests (18 proved in code, 20 specified); the proof repo now has 25 tests.
+
+Version 0.1 (December 2026): initial suite combining Paper #1 proof tests and Paper #2 E1–E22 without duplication. IDs are never reused; status upgrades from Specified to Proved only when runnable code and passing tests are public.
 
 ## Citation
-Ravi Chandra Mishra, *Governed Agent Acceptance Tests*, version 0.1, December 2026, ravimishraggn.github.io/acceptance-tests/ (pending publication approval).
+Ravi Chandra Mishra, *Governed Agent Acceptance Tests*, version 0.2, December 2026, ravimishraggn.github.io/acceptance-tests/.
+
+Personal research. Views are my own. Public sources and synthetic data only.

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof — Runnable Architecture Demonstrations | Ravi Chandra Mishra</title>
-<meta name="description" content="Runnable proof builds paired with each paper: synthetic data, tests actually run, ADRs and honest limitations. Governed agent identity proof with 17 acceptance tests.">
+<meta name="description" content="Runnable proof builds paired with each paper: synthetic data, tests actually run, ADRs and honest limitations. Governed agent identity proof with 25 tests.">
 <link rel="canonical" href="https://ravimishraggn.github.io/proof/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Proof — Ravi Chandra Mishra">
 <meta property="og:description" content="Runnable architecture proof: synthetic data, acceptance tests, ADRs, honest limitations.">
 <meta property="og:url" content="https://ravimishraggn.github.io/proof/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Proof builds by Ravi Chandra Mishra","url":"https://ravimishraggn.github.io/proof/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Proof builds by Ravi Chandra Mishra","url":"https://ravimishraggn.github.io/proof/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal AI Architect, BFSI and Regulated Industries"}}
 </script>
 <style>
 :root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}
@@ -27,7 +27,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:v
 <nav aria-label="Primary"><a href="/">Home</a><a href="/papers/">Papers</a><a href="/proof/">Proof</a><a href="/patterns/">Patterns</a><a href="/acceptance-tests/">Acceptance Tests</a><a href="/about.html">About</a><a href="https://github.com/ravimishraggn">GitHub</a><a href="https://linkedin.com/in/ravi-chandra-mishra">LinkedIn</a></nav>
 <main>
 <h1>Proof</h1>
-<p class="sub">Every paper pairs with runnable code a stranger can verify in minutes: synthetic data only, tests actually run, architecture decision records, and limitations stated plainly. Demonstration scope — the state machine and controls are the point, not a production platform claim.</p>
+<p class="sub">Runnable code a stranger can verify in minutes: synthetic data only, tests actually run, architecture decision records, and limitations stated plainly. Demonstration scope — the state machine and controls are the point. Proof status is labelled per paper; the companion gateway proof build for Paper #2 is planned, not yet published. Personal research. Views are my own. Public sources and synthetic data only.</p>
 
 <article class="card">
 <p class="meta">Proof Build #1 · 28 December 2026 · Paired with Paper #1, Agent Identity Is the New IAM</p>
@@ -37,15 +37,17 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.2rem 0;color:v
 <ol>
 <li><strong>Happy path</strong> — mandate consumed on dispatch, settles once, one debit.</li>
 <li><strong>Timeout after commit</strong> — explicit UNKNOWN state, retry refused, reconciliation by mandate-derived idempotency key settles with still one debit.</li>
+<li><strong>Late commit after timeout (GAAT-38)</strong> — a payment that times out before commit stays UNKNOWN until the gateway confirms a final outcome (pending, or no receipt yet, is not failed), and a second mandate for the same required business reference (for example, an invoice) is refused meanwhile; when the first payment commits late, there is still exactly one debit.</li>
 <li><strong>Kill switch</strong> — revocation measured against a 500 ms time-to-revoke SLA across three enforcement points, with acknowledgements; all points deny afterwards.</li>
 </ol>
 <pre>1) Happy path: settled | debits: 1
 2) Timeout after commit: unknown → retry refused → settled | debits: 1
 3) Kill switch: revoked, acknowledged 3/3, sla_met=True
 Audit chain verifies: True (9 events)</pre>
-<p><strong>Tests:</strong> 17/17 acceptance tests passing, standard-library-only Python. Run it: <code>PYTHONPATH=src python3 demo.py</code></p>
+<p><strong>Tests:</strong> 25 tests passing, standard-library-only Python. Run it: <code>PYTHONPATH=src python3 demo.py</code></p>
+<p><strong>Correction, stated openly:</strong> the first version of this proof had a late-commit double-payment flaw. A payment that timed out before commit could be resolved as failed, paid again under a new mandate, and then commit late — two debits for one invoice. The fix has two independent controls: (1) UNKNOWN resolves only on a gateway-confirmed final outcome, and (2) each mandate carries a required business reference, with only one live mandate per business reference while it is issued, dispatched, UNKNOWN or settled — a new mandate is allowed only after a confirmed final failure. GAAT-38 covers this case; the original flaw is kept visible rather than quietly patched over.</p>
 <p><strong>ADR:</strong> ADR-001 — consume-on-dispatch and revoke SLA, including the honest case: an unreachable enforcement point means the SLA is reported not met, with cache TTL bounding worst-case exposure.</p>
-<p><strong>Limitations:</strong> in-memory reference implementation; mandates modelled rather than cryptographically signed; single-process revocation. Production hardening adds persistence, signing, a revocation bus and WORM-anchored audit — the architecture and state machine stay the same.</p>
+<p><strong>Limitations:</strong> in-memory reference implementation; mandates modelled rather than cryptographically signed; single-process revocation. Hardening beyond this demonstration adds persistence, signing, a revocation bus and WORM-anchored audit — the architecture and state machine stay the same.</p>
 <p><a href="/papers/agent-identity-is-the-new-iam.html">Read Paper #1</a> · <a href="https://github.com/ravimishraggn/governed-agent-identity">Repository</a></p>
 </article>
 
@@ -55,12 +57,12 @@ Audit chain verifies: True (9 events)</pre>
 <li>Problem and scope boundary stated first; synthetic data only.</li>
 <li>Runnable demo showing the failure case, not only the happy path.</li>
 <li>Acceptance tests mapped to the paper's edge cases, actually run.</li>
-<li>ADR explaining trade-offs; limitations and production-hardening path named.</li>
+<li>ADR explaining trade-offs; limitations and hardening path named.</li>
 <li>Reverse-engineering walkthrough so the design can be owned and defended.</li>
 </ul>
-<p>Future proof builds will be listed here as they are published, each paired with its paper. No placeholder entries are presented as completed work.</p>
+<p>Future proof builds will be listed here as they are published, each paired with its paper. The companion MCP gateway proof build for Paper #2 is planned, not yet published. No placeholder entries are presented as completed work.</p>
 </section>
 </main>
-<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/patterns/">Patterns</a><a href="/acceptance-tests/">Acceptance Tests</a> · <a href="/about.html">About</a></footer>
+<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/patterns/">Patterns</a><a href="/acceptance-tests/">Acceptance Tests</a> · <a href="/about.html">About</a><br>Personal research. Views are my own. Public sources and synthetic data only.</footer>
 </body>
 </html>

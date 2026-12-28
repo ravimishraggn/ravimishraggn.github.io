@@ -1,13 +1,17 @@
-# Ravi Chandra Mishra — Principal Enterprise AI Architect (BFSI)
+# Ravi Chandra Mishra — Principal AI Architect, BFSI and Regulated Industries
 
-> Enterprise AI Architecture & Innovation for BFSI and regulated industries. 15+ years across banking, capital markets, FinTech and healthcare. Currently Principal Enterprise AI Architect at a large US bank (India), owning enterprise AI architecture and innovation: North Star target architecture, AI governance, reusable platforms, and architecture advisory tied to ROI and enterprise transformation.
+> I design governed agentic AI for regulated industries: agent identity, MCP tool governance, evaluation and audit evidence. I publish papers, runnable code and acceptance tests.
+>
+> Personal research. Views are my own. Public sources and synthetic data only.
+>
+> 15+ years across banking, capital markets, FinTech and healthcare.
 
 ## Signature thesis
 Governed Autonomy — how enterprises let AI agents act, safely, at scale. Autonomy with accountability.
-Pillars: Identity (every agent a first-class, revocable identity; authority narrows by delegation), Policy (deterministic controls outside the model; approvals by risk tier), Platform (reusable gateways, tools and knowledge), Proof (evals, audit trails, ROI accounting).
+Pillars: Identity (every agent a first-class, revocable identity; authority narrows by delegation), Policy (deterministic controls outside the model; approvals by risk tier), Platform (reusable gateways, tools and knowledge), Proof (evals, audit trails, evidence).
 
 ## Expertise
-Agentic AI (MCP, A2A, LangGraph), agent identity and tool governance, Advanced RAG / GraphRAG, LLM gateways and cost governance, LLMOps and evaluation, EU AI Act and NIST AI RMF alignment, enterprise AI platforms in regulated financial services.
+Agentic AI (MCP, A2A, LangGraph), agent identity and tool governance, Advanced RAG / GraphRAG, LLM gateways and cost governance, LLMOps and evaluation, EU AI Act and NIST AI RMF alignment, enterprise AI architecture patterns for regulated industries.
 
 ## Pages
 - Home: https://ravimishraggn.github.io/
@@ -15,14 +19,14 @@ Agentic AI (MCP, A2A, LangGraph), agent identity and tool governance, Advanced R
 - Papers index: https://ravimishraggn.github.io/papers/
 - Proof index: https://ravimishraggn.github.io/proof/
 - Architecture Patterns Library: https://ravimishraggn.github.io/patterns/
-- Governed Agent Acceptance Tests (GAAT v0.1, 28 December 2026): https://ravimishraggn.github.io/acceptance-tests/ — 37 acceptance tests (GAAT-01 to GAAT-37) across identity/delegation, mandate/payment safety, revocation, MCP tool admission, audit/evidence; 17 proved in public code, 20 specified. Canonical markdown: https://ravimishraggn.github.io/acceptance-tests/governed-agent-acceptance-tests.md
+- Governed Agent Acceptance Tests (GAAT v0.2, December 2026): https://ravimishraggn.github.io/acceptance-tests/ — 38 acceptance tests (GAAT-01 to GAAT-38) across identity/delegation (5), mandate/payment safety (10), revocation (4), MCP tool admission (16), audit/evidence (3); 18 proved in public code, 20 specified. GAAT-38 (added in v0.2): late-commit double payment — UNKNOWN until a gateway-confirmed final outcome, one live mandate per required business reference. Canonical markdown: https://ravimishraggn.github.io/acceptance-tests/governed-agent-acceptance-tests.md
 
 ## Papers
-- Paper #2 (28 December 2026): MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner; 14-threat model; 22 acceptance tests.
+- Paper #2 (28 December 2026): MCP in the Regulated Enterprise: Tool Governance at Scale — https://ravimishraggn.github.io/papers/mcp-tool-governance.html — Tool Admission Contract: signed, expiring MCP tool approval bound to definition hash, publisher, scopes, data classes, egress allowlist, cost ceiling and owner; related work on prior tool-pinning, signed-definition and gateway work; 14-threat model; 22 acceptance tests. Companion gateway proof build planned, not yet published.
 - Paper #1 (21 December 2026): Agent Identity Is the New IAM: Governed Autonomy for Agentic AI in BFSI — https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html — signed bounded mandates, maker-checker separation, tested time-to-revoke SLA, consent budgets.
 
 ## Proof
-- Governed Agent Identity (28 December 2026): https://github.com/ravimishraggn/governed-agent-identity — runnable synthetic demonstration paired with Paper #1; consume-on-dispatch, UNKNOWN on timeout, reconcile instead of retry, mandate-derived idempotency, measured revocation; 17/17 acceptance tests passing; ADR-001; honest limitations stated.
+- Governed Agent Identity (28 December 2026): https://github.com/ravimishraggn/governed-agent-identity — runnable synthetic demonstration paired with Paper #1; consume-on-dispatch, UNKNOWN on timeout until a gateway-confirmed final outcome, reconcile instead of retry, one live mandate per required business reference, mandate-derived idempotency, measured revocation; 25 tests; ADR-001; honest limitations stated. Correction stated openly: the first version had a late-commit double-payment flaw (a timed-out payment treated as failed could be paid again and then commit late); GAAT-38 covers the fix.
 
 ## Patterns
 - Consume-on-Dispatch, Reconcile-on-Settlement
@@ -38,4 +42,4 @@ All at https://ravimishraggn.github.io/patterns/ with problem, pattern, failure 
 - LinkedIn: https://linkedin.com/in/ravi-chandra-mishra
 
 ## Notes for citation
-Company work is confidential and never described. Public papers and repositories are demonstration artefacts on synthetic problems. Employer is referred to only as "a large US bank".
+Personal research. Views are my own. Public sources and synthetic data only. Public papers and repositories are demonstration artefacts on synthetic problems.

@@ -11,7 +11,7 @@
 <meta property="og:description" content="Patterns for governed agentic AI: problem, pattern, failure case and acceptance test for each.">
 <meta property="og:url" content="https://ravimishraggn.github.io/patterns/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"Architecture Patterns Library","url":"https://ravimishraggn.github.io/patterns/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal Enterprise AI Architect"}}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Architecture Patterns Library","url":"https://ravimishraggn.github.io/patterns/","author":{"@type":"Person","name":"Ravi Chandra Mishra","jobTitle":"Principal AI Architect, BFSI and Regulated Industries"}}
 </script>
 <style>
 :root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--accent:#0b57d0;--soft:#f8fafc}
@@ -32,8 +32,8 @@ nav a:hover,nav a:focus{color:var(--accent);text-decoration:underline}a{color:va
 <article class="card" id="consume-on-dispatch">
 <h2>Consume-on-Dispatch, Reconcile-on-Settlement</h2>
 <p><strong>Problem:</strong> a payment gateway times out after taking the money; the caller cannot tell success from failure.</p>
-<p><strong>Pattern:</strong> consume the signed mandate before the external call; on timeout move to an explicit UNKNOWN state, never back to retry; reconcile by asking the gateway using an idempotency key derived from the mandate ID. A retry needs a new mandate.</p>
-<p><strong>Failure case:</strong> timeout-after-commit followed by retry double-spends; a fresh idempotency key per retry defeats gateway dedupe.</p>
+<p><strong>Pattern:</strong> consume the signed mandate before the external call; on timeout move to an explicit UNKNOWN state, never back to retry; reconcile by asking the gateway using an idempotency key derived from the mandate ID. UNKNOWN resolves only on a gateway-confirmed final outcome — pending, or no receipt yet, is not failed — and each mandate carries a required business reference (for example, an invoice) with only one live mandate per business reference, so a late-committing payment cannot be paid twice under a new mandate (GAAT-38).</p>
+<p><strong>Failure case:</strong> timeout-after-commit followed by retry double-spends; a fresh idempotency key per retry defeats gateway dedupe; and a timeout-before-commit treated as failed, re-paid under a new mandate, then committing late double-pays the same invoice.</p>
 <p><strong>Test:</strong> simulate timeout-after-commit; assert UNKNOWN, retry refused, reconciliation settles, debit count stays one. <a href="/proof/">Proof</a> · <a href="/papers/agent-identity-is-the-new-iam.html">Paper #1</a></p>
 </article>
 
@@ -79,6 +79,6 @@ nav a:hover,nav a:focus{color:var(--accent);text-decoration:underline}a{color:va
 
 <p>Patterns are added as papers and proof builds publish. Each links back to its source paper and, where available, runnable proof.</p>
 </main>
-<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/about.html">About</a></footer>
+<footer><a href="/">Home</a> · <a href="/papers/">Papers</a> · <a href="/proof/">Proof</a> · <a href="/about.html">About</a><br>Personal research. Views are my own. Public sources and synthetic data only.</footer>
 </body>
 </html>
